@@ -1,0 +1,964 @@
+
+
+:root {
+    --navy: #081D3A;
+    --navy-light: #12345A;
+    --yellow: #F5B800;
+    --white: #FFFFFF;
+    --light-bg: #F5F7FA;
+    --text-muted: #B8C6D8;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.site-navbar {
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    transition: background .4s, box-shadow .4s, height .4s;
+}
+
+.site-navbar.is-scrolled {
+    height: 75px;
+    background: rgba(7, 27, 53, .95);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .15);
+    backdrop-filter: blur(18px);
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-decoration: none;
+}
+
+.logo-mark {
+    background: var(--yellow);
+    color: var(--navy);
+    padding: 9px 15px;
+    font-size: 24px;
+    font-weight: 900;
+    border-radius: 8px;
+}
+
+.logo-text {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    line-height: 1;
+}
+
+.logo-text small {
+    display: block;
+    color: var(--yellow);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+
+.desktop-nav {
+    display: flex;
+    gap: 35px;
+}
+
+.desktop-nav a {
+    color: rgba(255,255,255,.8);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    position: relative;
+    transition: color .3s;
+}
+
+.desktop-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0;
+    height: 2px;
+    background: var(--yellow);
+    transition: width .3s;
+}
+
+.desktop-nav a:hover {
+    color: white;
+}
+
+.desktop-nav a:hover::after {
+    width: 100%;
+}
+
+.nav-cta,
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--yellow);
+    color: var(--navy);
+    padding: 15px 24px;
+    font-weight: 800;
+    font-size: 13px;
+    text-decoration: none;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.nav-cta:hover,
+.primary-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(244,188,40,.3);
+}
+
+.mobile-menu-button,
+.mobile-nav {
+    display: none;
+}
+
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    padding: 145px 7% 100px;
+    background: var(--navy);
+    color: white;
+    overflow: hidden;
+}
+
+.hero-grid {
+    position: absolute;
+    inset: 0;
+    opacity: .16;
+    background-image:
+        linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
+    background-size: 75px 75px;
+    mask-image: linear-gradient(to right, black, transparent);
+}
+
+.hero-glow {
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    right: -200px;
+    top: 0;
+    background: radial-gradient(
+        circle,
+        rgba(244,188,40,.14),
+        transparent 65%
+    );
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 57%;
+}
+
+.hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.eyebrow-line {
+    width: 35px;
+    height: 2px;
+    background: var(--yellow);
+}
+
+.hero h1 {
+    font-size: clamp(48px, 6.3vw, 105px);
+    line-height: .99;
+    letter-spacing: -3px;
+    font-weight: 900;
+    margin: 0 0 30px;
+}
+
+.hero h1 span {
+    color: var(--yellow);
+}
+
+.hero-content p {
+    max-width: 510px;
+    color: #b7c5d5;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.secondary-button {
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,.4);
+    padding-bottom: 8px;
+    transition: color .3s;
+}
+
+.secondary-button:hover {
+    color: var(--yellow);
+}
+
+.hero-visual {
+    position: relative;
+    z-index: 1;
+    width: 43%;
+    padding-left: 20px;
+}
+
+.hero-image-frame {
+    height: 510px;
+    overflow: hidden;
+    border-radius: 200px 200px 20px 20px;
+    border: 1px solid rgba(255,255,255,.15);
+    box-shadow: 0 30px 80px rgba(0,0,0,.3);
+}
+
+.hero-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s;
+}
+
+.hero-image-frame:hover img {
+    transform: scale(1.07);
+}
+
+
+
+.hero-scroll {
+    position: absolute;
+    bottom: 30px;
+    left: 7%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #b7c5d5;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 950px) {
+    .desktop-nav,
+    .nav-cta {
+        display: none;
+    }
+
+    .mobile-menu-button {
+        display: flex;
+        background: none;
+        color: white;
+        border: 0;
+        cursor: pointer;
+    }
+
+    .mobile-nav {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 25px 7%;
+        gap: 20px;
+        background: var(--navy);
+    }
+
+    .mobile-nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .hero {
+        flex-direction: column;
+        gap: 60px;
+        padding-top: 160px;
+    }
+
+    .hero-content,
+    .hero-visual {
+        width: 100%;
+    }
+
+    .hero-visual {
+        padding-left: 0;
+    }
+
+    .hero-image-frame {
+        height: 420px;
+    }
+}
+
+@media (max-width: 550px) {
+    .hero h1 {
+        font-size: clamp(42px, 11vw, 65px);
+        letter-spacing: -2px;
+    }
+
+    .hero-image-frame {
+        height: 340px;
+    }
+
+    .hero-floating-label {
+        left: 5px;
+        bottom: 20px;
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+.navbar-logo {
+    width: 180px;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.navbar-logo:hover {
+    transform: scale(1.05);
+}
+
+
+.hero-visual {
+    position: relative;
+    width: 43%;
+    height: 560px;
+    padding-left: 0;
+    isolation: isolate;
+}
+
+.tire-canvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.tire-canvas canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.tire-glow {
+    position: absolute;
+    width: 85%;
+    aspect-ratio: 1;
+    left: 7.5%;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(245, 184, 0, 0.25) 0%,
+        rgba(245, 184, 0, 0.07) 40%,
+        transparent 72%
+    );
+    filter: blur(25px);
+    pointer-events: none;
+}
+
+.hero-floating-label {
+    z-index: 3;
+}
+
+@media (max-width: 950px) {
+    .hero-visual {
+        width: 100%;
+        height: 450px;
+    }
+}
+
+@media (max-width: 550px) {
+    .hero-visual {
+        height: 340px;
+    }
+}
+
+
+.hero-visual {
+    position: relative;
+    width: 43%;
+    height: 560px;
+    padding-left: 0;
+    isolation: isolate;
+}
+
+.tire-canvas {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+}
+
+.tire-canvas canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.tire-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 90%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(245, 184, 0, 0.25) 0%,
+        rgba(245, 184, 0, 0.08) 45%,
+        transparent 75%
+    );
+    filter: blur(30px);
+    pointer-events: none;
+}
+
+@media (max-width: 950px) {
+    .hero-visual {
+        width: 100%;
+        height: 450px;
+    }
+}
+
+@media (max-width: 550px) {
+    .hero-visual {
+        height: 350px;
+    }
+}
+
+
+.hero-scroll-section {
+    position: relative;
+    height: 220vh;
+    background: var(--navy);
+}
+
+.hero-sticky {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.hero-sticky .hero-content {
+    transform-origin: left center;
+}
+
+.hero-sticky .hero-visual {
+    transform-origin: center center;
+    will-change: transform;
+}
+
+.tire-canvas {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 950px) {
+    .hero-scroll-section {
+        height: 180vh;
+    }
+
+    .hero-sticky {
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+        padding: 110px 6% 35px;
+    }
+
+    .hero-sticky .hero-content {
+        width: 100%;
+    }
+
+    .hero-sticky .hero-visual {
+        width: 100%;
+        height: min(42vh, 390px);
+    }
+
+    .hero-sticky h1 {
+        font-size: clamp(38px, 7vw, 65px);
+    }
+}
+
+@media (max-width: 550px) {
+    .hero-scroll-section {
+        height: 160vh;
+    }
+
+    .hero-sticky h1 {
+        font-size: clamp(34px, 10vw, 52px);
+    }
+
+    .hero-sticky .hero-visual {
+        height: 32vh;
+    }
+
+    .hero-sticky .hero-content p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .hero-sticky .hero-scroll {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-scroll-section {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .hero-sticky {
+        position: relative;
+        height: auto;
+        min-height: 100vh;
+    }
+}
+
+
+.products-preview {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    padding: 130px 7%;
+    display: flex;
+    align-items: center;
+    background: #f5f7fa;
+    color: #081d3a;
+}
+
+.products-preview-inner {
+    max-width: 900px;
+}
+
+.section-eyebrow {
+    color: #b38700;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.products-preview h2 {
+    margin: 25px 0;
+    font-size: clamp(42px, 7vw, 95px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -2px;
+}
+
+.products-preview h2 span {
+    color: #d59e00;
+}
+
+.products-preview p {
+    max-width: 550px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #53647a;
+}
+
+.products-preview a {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 17px 28px;
+    background: #081d3a;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform .3s, background .3s;
+}
+
+.products-preview a:hover {
+    transform: translateY(-4px);
+    background: #12345a;
+}
+
+
+.hero-sticky .hero-visual {
+    width: 43%;
+    height: min(520px, 65vh);
+    max-width: 600px;
+    flex-shrink: 0;
+    overflow: visible;
+}
+
+.hero-sticky .tire-canvas {
+    width: 100%;
+    height: 100%;
+}
+
+.hero-sticky .hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-sticky .hero-floating-label {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    z-index: 3;
+}
+
+@media (max-width: 950px) {
+    .hero-sticky .hero-visual {
+        width: 100%;
+        height: 350px;
+    }
+}
+
+
+.tire-journey {
+    position: relative;
+}
+
+.tire-journey-hero {
+    position: relative;
+}
+
+.tire-journey-start {
+    position: absolute;
+    width: 40%;
+    height: 450px;
+    right: 7%;
+    top: 190px;
+    pointer-events: none;
+}
+
+.journey-tire-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.journey-tire-overlay .tire-canvas {
+    width: 100%;
+    height: 100%;
+}
+
+
+.products-preview {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 60px;
+    min-height: 100vh;
+    padding: 130px 7%;
+    background: #f5f7fa;
+}
+
+.products-preview-inner h2 {
+    font-size: clamp(38px, 5vw, 75px);
+}
+
+
+.tire-product-card {
+    overflow: hidden;
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 24px 70px rgba(8, 29, 58, 0.12);
+    border: 1px solid rgba(8, 29, 58, 0.07);
+}
+
+.tire-product-image {
+    position: relative;
+    height: 360px;
+    background:
+        radial-gradient(circle at center,
+            #e9edf3 0%,
+            #dce3ec 100%);
+    overflow: hidden;
+}
+
+.product-tag {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    z-index: 2;
+    padding: 9px 13px;
+    background: #f5b800;
+    color: #081d3a;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.product-image-caption {
+    position: absolute;
+    bottom: 18px;
+    right: 20px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    color: #53647a;
+}
+
+.tire-product-info {
+    padding: 32px;
+}
+
+.product-category {
+    color: #c28d00;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.tire-product-info h3 {
+    margin: 12px 0;
+    font-size: 28px;
+    color: #081d3a;
+}
+
+.tire-product-info p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.product-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.product-benefits span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.product-benefits svg {
+    color: #d5a000;
+}
+
+.product-quote-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 22px;
+    background: #081d3a;
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+    transition: background .3s, transform .3s;
+}
+
+.product-quote-button:hover {
+    background: #12345a;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 950px) {
+    .products-preview {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .tire-journey-start {
+        width: 80%;
+        right: 10%;
+        top: 420px;
+        height: 320px;
+    }
+}
+
+@media (max-width: 550px) {
+    .products-preview {
+        padding: 90px 5%;
+    }
+
+    .tire-product-image {
+        height: 280px;
+    }
+
+    .tire-product-info {
+        padding: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .journey-tire-overlay {
+        display: none;
+    }
+}
+
+
+.hero-scroll-section .hero-sticky {
+    padding-top: 120px;
+    box-sizing: border-box;
+}
+
+.hero-scroll-section .hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-scroll-section .hero-visual {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 950px) {
+    .hero-scroll-section .hero-sticky {
+        padding-top: 140px;
+    }
+}
+
+
+:root {
+    --navbar-height: 90px;
+}
+
+.navbar,
+.site-navbar,
+header {
+    z-index: 1000;
+}
+
+.hero-scroll-section {
+    position: relative;
+    height: 220vh;
+    background: #081d3a;
+}
+
+.hero-scroll-section .hero-sticky {
+    position: sticky;
+    top: 0;
+
+    height: 100vh;
+    min-height: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: calc(var(--navbar-height) + 35px) 7% 45px;
+
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.hero-scroll-section .hero-content {
+    position: relative;
+    z-index: 5;
+
+    width: 52%;
+    max-width: 650px;
+    margin: 0;
+    padding: 0;
+}
+
+.hero-scroll-section .hero-eyebrow {
+    margin-bottom: 30px;
+}
+
+.hero-scroll-section .hero-content h1 {
+    margin: 0 0 30px;
+    font-size: clamp(48px, 5.7vw, 85px);
+    line-height: 1.04;
+}
+
+.hero-scroll-section .hero-visual {
+    position: relative;
+    width: 43%;
+    height: min(500px, 60vh);
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.hero-scroll-section .hero-floating-label {
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    z-index: 4;
+}
+
+@media (max-width: 950px) {
+    .hero-scroll-section .hero-sticky {
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+        padding: 115px 6% 35px;
+    }
+
+    .hero-scroll-section .hero-content {
+        width: 100%;
+    }
+
+    .hero-scroll-section .hero-content h1 {
+        font-size: clamp(38px, 7vw, 60px);
+    }
+
+    .hero-scroll-section .hero-visual {
+        width: 100%;
+        height: 320px;
+    }
+}
+.hero-scroll-section .hero-floating-label {
+    position: absolute;
+    bottom: -20px;
+    left: -25px;
+    z-index: 15;
+}
